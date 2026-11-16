@@ -29,9 +29,9 @@ public class CompraRepository {
                         rs.getInt("subtotal_centavos")), compraId);
     }
 
-    public int crearCompra(String cliente, int totalCentavos) {
-        Integer id = db.queryForObject("INSERT INTO compras (cliente, total_centavos) " +
-                "VALUES (?, ?) RETURNING id", Integer.class, cliente, totalCentavos);
+    public int crearCompra(String cliente, int totalCentavos, String metodo) {
+        Integer id = db.queryForObject("INSERT INTO compras (cliente, total_centavos, metodo_pago) " +
+                "VALUES (?, ?, ?) RETURNING id", Integer.class, cliente, totalCentavos, metodo);
         if (id == null) throw new IllegalStateException("La base de datos no devolvió el ID de compra.");
         return id;
     }

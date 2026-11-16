@@ -178,12 +178,17 @@
             if (!articulos.length) { estado.textContent = 'Agrega al menos un producto antes de registrar la compra.'; return; }
             guardar.disabled = true;
             try {
+                const token = await (await fetch('/api/csrf')).json();
                 const respuesta = await fetch('/api/compras', {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ cliente: document.querySelector('#cliente').value.trim(), articulos })
+                    method: 'POST', headers: { 'Content-Type': 'application/json', [token.headerName]: token.token },
+                    body: JSON.stringify({ cliente: document.querySelector('#cliente').value.trim(), articulos, metodoPago: document.querySelector('#metodo').value })
                 });
                 const resultado = await respuesta.json();
                 if (!respuesta.ok) throw new Error(resultado.error || resultado.message || 'No se pudo registrar la compra.');
+                const comprobante = document.querySelector('#comprobante');
+                const detalle = productos.filter(p => Number(carrito[p.id]) > 0).map(p => `${p.nombre} × ${carrito[p.id]}: ${dinero(p.precio_centavos * carrito[p.id])}`).join('\n');
+                comprobante.textContent = `COMPROBANTE DE DEMOSTRACIÓN #${resultado.id}\nCliente: ${document.querySelector('#cliente').value}\nFecha: ${new Date().toLocaleString()}\n${detalle}\nTotal: ${dinero(resultado.total_centavos)}\nMétodo: ${document.querySelector('#metodo').value}\nNo es factura fiscal ni confirma un pago.`;
+                comprobante.style.whiteSpace = 'pre-line'; const imprimir = document.createElement('button'); imprimir.type='button'; imprimir.textContent='Imprimir comprobante'; imprimir.onclick=()=>window.print(); comprobante.append(document.createElement('br'),imprimir);
                 carrito = {}; guardarCarrito(); form.reset(); pintarCarrito();
                 estado.textContent = 'Compra #' + resultado.id + ' registrada. Total: ' + dinero(resultado.total_centavos);
                 await cargarHistorial();

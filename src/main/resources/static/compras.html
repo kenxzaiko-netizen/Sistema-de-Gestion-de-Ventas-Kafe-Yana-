@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Mi carrito | Kafetería Yana</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pago-visual.css">
 </head>
 <body>
     <div class="top"><div class="wrap">CAFÉ, DESAYUNOS Y BUENOS MOMENTOS</div></div>
@@ -27,16 +28,14 @@
                 <form id="form-compra">
                     <label for="cliente">Nombre del cliente</label>
                     <input id="cliente" name="cliente" maxlength="100" required placeholder="Escribe tu nombre">
-                    <button class="pill" id="guardar-compra" type="submit">Registrar compra</button>
+                    <fieldset class="metodos-pago"><legend>Método de pago</legend><p class="metodos-ayuda">Elige cómo deseas pagar tu pedido.</p><div class="metodos-opciones"><label class="metodo-tarjeta"><input type="radio" name="pago_visual" value="EFECTIVO" checked><span class="metodo-contenido"><span class="metodo-icono">Bs</span><span><strong>Efectivo</strong><small>Pago en caja</small></span></span></label><label class="metodo-tarjeta"><input type="radio" name="pago_visual" value="QR"><span class="metodo-contenido"><span class="metodo-icono">▦</span><span><strong>QR</strong><small>Demostración</small></span></span></label><label class="metodo-tarjeta"><input type="radio" name="pago_visual" value="TARJETA"><span class="metodo-contenido"><span class="metodo-icono">▣</span><span><strong>Tarjeta</strong><small>Demostración</small></span></span></label></div><select id="metodo" aria-label="Método de pago seleccionado" tabindex="-1" class="metodo-interno" required><option value="EFECTIVO">Efectivo</option><option value="QR">QR</option><option value="TARJETA">Tarjeta</option></select><p class="pago-aviso">Esta es una demostración: no se procesa ni confirma un pago real.</p></fieldset><button class="pill" id="guardar-compra" type="submit">Registrar compra</button>
                 </form>
-                <p id="estado-compra" role="status" aria-live="polite"></p>
+                <div id="comprobante"></div><p id="estado-compra" role="status" aria-live="polite"></p>
             </div>
-            <div class="compra-box">
-                <div class="hist-head"><h3>Compras registradas</h3><button class="btn-outline" id="actualizar-historial" type="button">Actualizar</button></div>
-                <div id="historial" aria-live="polite"><p>Cargando compras…</p></div>
-            </div>
+
         </div>
     </main>
     <script src="compras.js"></script>
+    <script src="pago-visual.js"></script>
 </body>
 </html>

@@ -63,7 +63,9 @@ public class CompraService {
             throw error("El monto de la compra excede el máximo permitido.");
         }
 
-        int id = compras.crearCompra(solicitud.cliente().trim(), total);
+        String metodo = solicitud.metodoPago();
+        if (metodo == null || !java.util.Set.of("EFECTIVO", "QR", "TARJETA").contains(metodo)) throw error("Selecciona un método de pago válido.");
+        int id = compras.crearCompra(solicitud.cliente().trim(), total, metodo);
         for (Linea linea : lineas) {
             Producto p = linea.producto();
             compras.agregarDetalle(id, p.id(), p.nombre(), linea.cantidad(),

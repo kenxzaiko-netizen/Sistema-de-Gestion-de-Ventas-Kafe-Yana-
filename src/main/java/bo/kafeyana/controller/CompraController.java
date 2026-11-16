@@ -22,6 +22,7 @@ public class CompraController {
         return facade.consultarCatalogo(orden);
     }
 
+    @org.springframework.security.access.prepost.PreAuthorize("hasAnyRole('EMPLEADO','GERENTE')")
     @GetMapping("/compras")
     public List<Compra> compras() { return facade.consultarCompras(); }
 
