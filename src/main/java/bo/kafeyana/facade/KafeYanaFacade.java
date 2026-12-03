@@ -27,11 +27,9 @@ public class KafeYanaFacade {
   public List<Producto> consultarCatalogo(String orden) {
     return catalogo.listar(orden);
   }
-
   public List<Compra> consultarCompras() {
     return historial.listarUltimas();
   }
-
   public CompraRegistrada registrarCompra(SolicitudCompra solicitud) {
     return compras.registrar(solicitud);
   }
