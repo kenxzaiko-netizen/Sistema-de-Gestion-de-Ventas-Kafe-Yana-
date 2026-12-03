@@ -1,0 +1,3 @@
+BEGIN;
+ALTER TABLE empleados ADD COLUMN IF NOT EXISTS turno varchar(10);
+COMMIT;

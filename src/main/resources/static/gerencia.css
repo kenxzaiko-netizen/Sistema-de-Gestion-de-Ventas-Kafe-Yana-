@@ -1,0 +1,43 @@
+/* Navegación y panel de gerencia */
+.cabecera { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 18px 4%; background: #fff; border-bottom: 1px solid #eaded1; }
+.marca { text-decoration: none; font-weight: bold; color: #764a35; }
+.marca strong { margin-left: 10px; }
+[data-navegacion] { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font: 14px Arial, sans-serif; }
+[data-navegacion] a { color: #744a35; text-decoration: none; }
+.sesion-nombre { padding: 8px 12px; border-radius: 20px; background: #f5eade; color: #79533e; }
+.gerencia-shell { max-width: 1300px; padding: 0 24px; margin: 40px auto; }
+.gerencia-shell h1 { font-size: clamp(30px, 4vw, 48px); margin: 5px 0 12px; }
+.gerencia-shell h2 { margin-top: 0; }
+.etiqueta { font-size: 11px; letter-spacing: 2px; color: #a57353; font-weight: bold; }
+.indicadores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 26px; }
+.indicadores .box { margin: 0; }
+.indicadores span { font-size: 12px; letter-spacing: 1px; color: #a07255; }
+.indicadores h2 { margin: 18px 0 10px; font-size: clamp(25px, 3vw, 36px); }
+.nota-periodos { color: #8c7666; font-size: 13px; line-height: 1.6; }
+.gerencia-shell table { min-width: 1050px; }
+.gerencia-shell td { vertical-align: top; line-height: 1.5; }
+.gerencia-shell td:first-child { min-width: 130px; }
+.gerencia-shell td small { display: block; max-width: 270px; padding-top: 6px; }
+.horario-control { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; width: 280px; }
+.horario-control input { width: 112px; padding: 7px; }
+.horario-control button { padding: 7px 12px; font-size: 12px; }
+.horario-control small { flex-basis: 100%; }
+.form-equipo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.form-equipo label { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.form-equipo input, .form-equipo select { min-width: 0; box-sizing: border-box; width: 100%; }
+.form-equipo button { align-self: start; }
+.form-equipo p { grid-column: 1 / -1; }
+.ranking-fila { display: grid; grid-template-columns: minmax(220px, 1fr) 1fr; align-items: center; gap: 20px; padding: 15px 0; border-top: 1px solid #f0e5db; }
+.ranking-fila small { display: block; margin-top: 6px; }
+.ranking-fondo { height: 10px; border-radius: 10px; background: #f3e9dd; overflow: hidden; }
+.ranking-fondo div { height: 100%; background: #b48058; border-radius: 10px; }
+.producto-foto { padding: 0; overflow: hidden; }
+.producto-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 760px) {
+    .indicadores { grid-template-columns: 1fr; gap: 12px; }
+    .form-equipo { grid-template-columns: 1fr; }
+    .ranking-fila { grid-template-columns: 1fr; gap: 10px; }
+    .cabecera { padding: 15px; }
+    .gerencia-shell { padding: 0 14px; margin-top: 24px; }
+    [data-navegacion] { gap: 12px; }
+}

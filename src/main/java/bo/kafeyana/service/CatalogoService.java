@@ -14,22 +14,25 @@ import org.springframework.web.server.ResponseStatusException;
 /** Contexto del patrón Strategy: elige la estrategia solicitada. */
 @Service
 public class CatalogoService {
-    private final ProductoRepository productos;
-    private final Map<String, OrdenProductosStrategy> estrategias;
+  private final ProductoRepository productos;
+  private final Map<String, OrdenProductosStrategy> estrategias;
 
-    public CatalogoService(ProductoRepository productos, List<OrdenProductosStrategy> estrategias) {
-        this.productos = productos;
-        this.estrategias = estrategias.stream().collect(
+  public CatalogoService(ProductoRepository productos, List<OrdenProductosStrategy> estrategias) {
+    this.productos = productos;
+    this.estrategias =
+        estrategias.stream()
+            .collect(
                 Collectors.toUnmodifiableMap(OrdenProductosStrategy::codigo, Function.identity()));
-    }
+  }
 
-    public List<Producto> listar(String orden) {
-        String codigo = orden == null || orden.isBlank() ? "id" : orden.trim().toLowerCase(java.util.Locale.ROOT);
-        OrdenProductosStrategy estrategia = estrategias.get(codigo);
-        if (estrategia == null) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "Orden no válido. Usa id, nombre o precio.");
-        }
-        return estrategia.ordenar(productos.encontrarTodos());
+  public List<Producto> listar(String orden) {
+    String codigo =
+        orden == null || orden.isBlank() ? "id" : orden.trim().toLowerCase(java.util.Locale.ROOT);
+    OrdenProductosStrategy estrategia = estrategias.get(codigo);
+    if (estrategia == null) {
+      throw new ResponseStatusException(
+          HttpStatus.BAD_REQUEST, "Orden no válido. Usa id, nombre o precio.");
     }
+    return estrategia.ordenar(productos.encontrarTodos());
+  }
 }

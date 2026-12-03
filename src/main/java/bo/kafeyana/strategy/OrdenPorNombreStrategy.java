@@ -8,9 +8,17 @@ import org.springframework.stereotype.Component;
 /** Estrategia alternativa: productos ordenados alfabéticamente. */
 @Component
 public class OrdenPorNombreStrategy implements OrdenProductosStrategy {
-    @Override public String codigo() { return "nombre"; }
-    @Override public List<Producto> ordenar(List<Producto> productos) {
-        return productos.stream().sorted(Comparator.comparing(Producto::nombre,
-                String.CASE_INSENSITIVE_ORDER).thenComparingInt(Producto::id)).toList();
-    }
+  @Override
+  public String codigo() {
+    return "nombre";
+  }
+
+  @Override
+  public List<Producto> ordenar(List<Producto> productos) {
+    return productos.stream()
+        .sorted(
+            Comparator.comparing(Producto::nombre, String.CASE_INSENSITIVE_ORDER)
+                .thenComparingInt(Producto::id))
+        .toList();
+  }
 }

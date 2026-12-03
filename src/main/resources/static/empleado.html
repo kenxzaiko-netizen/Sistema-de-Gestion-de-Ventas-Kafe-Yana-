@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>
+            Pedidos del equipo | Kafe Yana
+        </title>
+        <link rel="stylesheet" href="pedidos.css">
+        <link rel="stylesheet" href="gerencia.css">
+    </head>
+    <body>
+        <header class="cabecera">
+            <a class="marca" href="/destino">
+                KY
+                <strong>
+                    KAFETERÍA YANA
+                </strong>
+            </a>
+            <nav data-navegacion aria-label="Navegación principal">
+            </nav>
+            <form action="/logout" method="post">
+                <input id="csrf" name="_csrf" type="hidden">
+                <button>
+                    Cerrar sesión
+                </button>
+            </form>
+        </header>
+        <main>
+            <div class="row">
+                <h1>
+                    Pedidos del equipo
+                </h1>
+                <button id="actualizar">
+                    Actualizar pedidos
+                </button>
+            </div>
+            <p>
+                Pedidos en mesa y para llevar. Actualización automática cada 15 segundos.
+            </p>
+            <div class="box scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>
+                                Pedido
+                            </th>
+                            <th>
+                                Mesa / entrega
+                            </th>
+                            <th>
+                                Consumidor
+                            </th>
+                            <th>
+                                Productos
+                            </th>
+                            <th>
+                                Total
+                            </th>
+                            <th>
+                                Estado
+                            </th>
+                            <th>
+                                Pago
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="pedidos">
+                    </tbody>
+                </table>
+            </div>
+            <section class="box" id="cobro" hidden>
+                <h2>
+                    Registrar pago
+                </h2>
+                <p id="pedido-cobro">
+                </p>
+                <div class="row">
+                    <label>
+                        Atendió
+                        <select id="atendio">
+                        </select>
+                    </label>
+                    <label>
+                        Método
+                        <select id="metodo">
+                            <option value="EFECTIVO">
+                                Efectivo
+                            </option>
+                            <option value="QR">
+                                QR
+                            </option>
+                            <option value="TARJETA">
+                                Tarjeta
+                            </option>
+                        </select>
+                    </label>
+                    <button id="pagar">
+                        Confirmar registro
+                    </button>
+                </div>
+                <p>
+                    Demostración: no procesa cargos ni verifica transferencias bancarias.
+                </p>
+            </section>
+            <p class="aviso" id="aviso" role="status">
+            </p>
+            <section id="ticket" class="box" hidden>
+            </section>
+        </main>
+        <script src="pedido-empleado.js">
+        </script>
+        <script src="navegacion.js" defer>
+        </script>
+    </body>
+</html>
