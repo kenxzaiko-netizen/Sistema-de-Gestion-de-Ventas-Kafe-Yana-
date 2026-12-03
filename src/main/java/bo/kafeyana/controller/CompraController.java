@@ -13,22 +13,26 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api")
 public class CompraController {
-    private final KafeYanaFacade facade;
+  private final KafeYanaFacade facade;
 
-    public CompraController(KafeYanaFacade facade) { this.facade = facade; }
+  public CompraController(KafeYanaFacade facade) {
+    this.facade = facade;
+  }
 
-    @GetMapping("/productos")
-    public List<Producto> productos(@RequestParam(defaultValue = "id") String orden) {
-        return facade.consultarCatalogo(orden);
-    }
+  @GetMapping("/productos")
+  public List<Producto> productos(@RequestParam(defaultValue = "id") String orden) {
+    return facade.consultarCatalogo(orden);
+  }
 
-    @org.springframework.security.access.prepost.PreAuthorize("hasAnyRole('EMPLEADO','GERENTE')")
-    @GetMapping("/compras")
-    public List<Compra> compras() { return facade.consultarCompras(); }
+  @org.springframework.security.access.prepost.PreAuthorize("hasAnyRole('EMPLEADO','GERENTE')")
+  @GetMapping("/compras")
+  public List<Compra> compras() {
+    return facade.consultarCompras();
+  }
 
-    @PostMapping("/compras")
-    @ResponseStatus(HttpStatus.CREATED)
-    public CompraRegistrada registrar(@RequestBody SolicitudCompra solicitud) {
-        return facade.registrarCompra(solicitud);
-    }
+  @PostMapping("/compras")
+  @ResponseStatus(HttpStatus.CREATED)
+  public CompraRegistrada registrar(@RequestBody SolicitudCompra solicitud) {
+    return facade.registrarCompra(solicitud);
+  }
 }

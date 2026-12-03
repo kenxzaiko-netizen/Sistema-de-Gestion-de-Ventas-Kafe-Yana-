@@ -815,3 +815,31 @@ footer {
     .producto-emoji { font-size:55px; }
     .product-body { min-height:205px; }
 }
+/* Imprimir solamente el comprobante */
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    #comprobante,
+    #comprobante * {
+        visibility: visible;
+    }
+
+    #comprobante {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        width: 90%;
+        color: #000;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        line-height: 1.6;
+        white-space: pre-line;
+    }
+
+    #comprobante button {
+        display: none;
+    }
+}
