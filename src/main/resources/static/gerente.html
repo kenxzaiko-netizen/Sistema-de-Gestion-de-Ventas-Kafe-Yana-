@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>
+            Gerencia | Kafe Yana
+        </title>
+        <link rel="stylesheet" href="pedidos.css">
+        <link rel="stylesheet" href="gerencia.css">
+    </head>
+    <body>
+        <header class="cabecera">
+            <a class="marca" href="/destino">
+                KY
+                <strong>
+                    KAFETERÍA YANA
+                </strong>
+            </a>
+            <nav data-navegacion aria-label="Navegación principal">
+            </nav>
+            <form action="/logout" method="post">
+                <input id="csrf" name="_csrf" type="hidden">
+                <button>
+                    Cerrar sesión
+                </button>
+            </form>
+        </header>
+        <main class="gerencia-shell">
+            <p class="etiqueta">
+                ESPACIO DE GERENCIA
+            </p>
+            <div class="row">
+                <h1>
+                    Tu cafetería, en números
+                </h1>
+                <button id="refrescar">
+                    Actualizar
+                </button>
+            </div>
+            <p class="sub">
+                Ventas registradas, productos favoritos y organización del equipo.
+            </p>
+            <p class="aviso" id="aviso" role="status" aria-live="polite">
+            </p>
+            <section class="indicadores">
+                <article class="box">
+                    <span>
+                        HOY
+                    </span>
+                    <h2 id="dia">
+                        —
+                    </h2>
+                    <small id="dia-cantidad">
+                    </small>
+                </article>
+                <article class="box">
+                    <span>
+                        ESTA SEMANA
+                    </span>
+                    <h2 id="semana">
+                        —
+                    </h2>
+                    <small id="semana-cantidad">
+                    </small>
+                </article>
+                <article class="box">
+                    <span>
+                        ESTE MES
+                    </span>
+                    <h2 id="mes">
+                        —
+                    </h2>
+                    <small id="mes-cantidad">
+                    </small>
+                </article>
+            </section>
+            <p class="nota-periodos">
+                Semana desde el lunes · mes calendario · hora de Bolivia. Ingresos brutos por compras registradas, sin descontar costos.
+            </p>
+            <section class="box">
+                <div class="row">
+                    <h2>
+                        Productos más vendidos
+                    </h2>
+                    <label>
+                        Período
+                        <select id="periodo">
+                            <option value="DIA">
+                                Hoy
+                            </option>
+                            <option value="SEMANA">
+                                Esta semana
+                            </option>
+                            <option value="MES" selected>
+                                Este mes
+                            </option>
+                        </select>
+                    </label>
+                </div>
+                <div id="ranking">
+                </div>
+            </section>
+            <section class="box">
+                <h2>
+                    Equipo y horarios
+                </h2>
+                <p>
+                    Asigna turnos y horas. La calificación muestra únicamente resultados agregados.
+                </p>
+                <div class="scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>
+                                    Empleado
+                                </th>
+                                <th>
+                                    Cargo
+                                </th>
+                                <th>
+                                    Salario mensual
+                                </th>
+                                <th>
+                                    Turno
+                                </th>
+                                <th>
+                                    Horario diario
+                                </th>
+                                <th>
+                                    Calificación
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="empleados">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <section class="box">
+                <h2>
+                    Registrar nuevo empleado
+                </h2>
+                <p>
+                    Se crearán su registro laboral y una cuenta para iniciar sesión.
+                </p>
+                <form id="nuevo-empleado" class="form-equipo">
+                    <label>
+                        Nombre completo
+                        <input name="nombre" required maxlength="100" autocomplete="name">
+                    </label>
+                    <label>
+                        Cargo
+                        <input name="cargo" required maxlength="80" placeholder="Ej. Cajero">
+                    </label>
+                    <label>
+                        Salario mensual en Bs
+                        <input name="salario" type="number" min="0" max="21474836.47" step="0.01" required>
+                    </label>
+                    <label>
+                        Correo
+                        <input name="correo" type="email" required maxlength="150" autocomplete="off">
+                    </label>
+                    <label>
+                        Contraseña inicial
+                        <input name="clave" type="password" minlength="8" maxlength="72" required autocomplete="new-password">
+                    </label>
+                    <label>
+                        Rol
+                        <select name="rol">
+                            <option value="EMPLEADO">
+                                Empleado
+                            </option>
+                            <option value="GERENTE">
+                                Gerente
+                            </option>
+                        </select>
+                    </label>
+                    <button type="submit">
+                        Registrar empleado y cuenta
+                    </button>
+                    <p id="registro-aviso" role="status">
+                    </p>
+                </form>
+            </section>
+            <section class="box">
+                <h2>
+                    Cuentas y permisos
+                </h2>
+                <p>
+                    Los cambios de rol se aplican cuando esa persona cierre sesión y vuelva a entrar.
+                </p>
+                <div class="scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>
+                                    Nombre
+                                </th>
+                                <th>
+                                    Correo
+                                </th>
+                                <th>
+                                    Rol
+                                </th>
+                                <th>
+                                    Estado
+                                </th>
+                                <th>
+                                    Acción
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuentas">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+        <script src="navegacion.js" defer>
+        </script>
+        <script src="panel-gerente.js" defer>
+        </script>
+    </body>
+</html>
